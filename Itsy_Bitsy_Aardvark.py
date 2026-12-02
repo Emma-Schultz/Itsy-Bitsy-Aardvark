@@ -1,10 +1,12 @@
 import csv
 
+#Prints welcome message
 def welcome_banner():
     print("---------------------------------")
     print("The Itsy Bitsy Aardvark")
     print("---------------------------------")
 
+#Opens csv file and reads it, then returns as a list
 def load_choices(file_name):
     choices_list = []
     with open(file_name, "r") as csv_file:
@@ -13,6 +15,7 @@ def load_choices(file_name):
             choices_list.append(row)
     return choices_list
 
+#Collects user choices from the choice list and returns the correspondiung words
 def get_user_choices(choices_list):
     valid_options = ["a", "b", "c", "d", "e"]
     user_words = []
@@ -21,6 +24,7 @@ def get_user_choices(choices_list):
         category_description = row[0]
         word_choices = row[1:]
 
+        #Collects a letter from the user as long as it is a valid letter
         print(f"\nPlease choose a {category_description}:")
         for i in range(len(word_choices)):
             letter = valid_options[i]
@@ -40,6 +44,7 @@ def get_user_choices(choices_list):
 
     return user_words
 
+#Reads the story text file and prints the chosen words in place of the placeholder text
 def build_story(story_file_name, user_words):
     with open(story_file_name, "r") as file:
         story_lines = file.readlines()
@@ -55,6 +60,7 @@ def build_story(story_file_name, user_words):
             completed_line = completed_line.replace(place_holder, user_words[i])
         print(completed_line)
 
+#Prints the code :)
 def main():
     welcome_banner()
     choices_file = "the_choices_file.csv"
